@@ -1,4 +1,4 @@
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
+<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/20478d84-5de2-455f-a5be-6e2e00ab07dc" /># 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
 # IAPR-2- Module 2 - FoC
 ## 3. Implementation of programs using conditional statements.
 ## 4. Implementation of programs using various control statements.
@@ -56,7 +56,44 @@
 ### Step 11:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int main() {
+    float math, science, english, average;
+    const float EPSILON = 1e-4f; // Tolerance for safe floating-point comparison
+
+    // Input marks for three subjects
+    printf("Enter marks for Math, Science, and English: ");
+    if (scanf("%f %f %f", &math, &science, &english) != 3) {
+        printf("Invalid input. Please enter numeric values.\n");
+        return 1;
+    }
+
+    // Calculate the average marks
+    average = (math + science + english) / 3.0f;
+
+    // Display average up to two decimal places
+    printf("Average Marks: %.2f\n", average);
+
+    // Determine the grade using nested if-else with safe floating-point comparisons
+    if (average >= 90.0f - EPSILON) {
+        printf("Grade: A\n");
+    } else {
+        if (average >= 75.0f - EPSILON) {
+            printf("Grade: B\n");
+        } else {
+            if (average >= 50.0f - EPSILON) {
+                printf("Grade: C\n");
+            } else {
+                printf("Grade: F\n");
+            }
+        }
+    }
+
+    return 0;
+}
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/34f09066-eb27-43ee-9c82-34e9614975c7" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +125,23 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
-# Output:
+#include <stdio.h>
+
+int main() {
+    int number = 15;
+    int i;
+
+    printf("Multiplication Table of %d:\n", number);
+
+    // Loop from 1 to 10 to calculate and print the table
+    for (i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/72dfae09-9648-4e84-b230-9c0208fc6cef" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +184,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int main() {
+    int n, i = 2, f = 0;
+
+    printf("Enter a positive integer: ");
+    scanf("%d", &n);
+
+    // 0 and 1 are not prime numbers
+    if (n <= 1) {
+        f = 1;
+    } else {
+        while (i <= n - 1) {
+            if (n % i == 0) {
+                f = 1; // Number is divisible, so not prime
+                break;
+            }
+            i++;
+        }
+    }
+
+    if (f == 0) {
+        printf("%d is a prime number.\n", n);
+    } else {
+        printf("%d is not a prime number.\n", n);
+    }
+
+    return 0;
+}
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/a7101c6f-e54d-44b5-b97f-fffaf62fcf7c" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +262,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int main() {
+    int n = 5;
+    int i, j;
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= n; j++) {
+            if (i == 1) {
+                // First row: print 1 to n
+                printf("%d", j);
+            } else if (i == n) {
+                // Last row: print n down to 1
+                printf("%d", n - j + 1);
+            } else if (j == 1) {
+                // First column: print current row number
+                printf("%d", i);
+            } else if (j == n) {
+                // Last column: print complementary number
+                printf("%d", n - i + 1);
+            } else {
+                // Hollow interior
+                printf(" ");
+            }
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/2582056e-f9c9-462f-886a-e17467d33746" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +346,43 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+
+# Program:
+#include <stdio.h>
+
+int main() {
+    int i, j;
+
+    // First line: print 0
+    printf("0\n");
+
+    // Loop from 7 down to 1 for the remaining rows
+    for (i = 7; i >= 1; i--) {
+        // Print increasing sequence from i up to 7
+        for (j = i; j <= 7; j++) {
+            printf("%d ", j);
+        }
+
+        // Print 0 in the center
+        printf("0 ");
+
+        // Print decreasing sequence from 7 down to i
+        for (j = 7; j >= i; j--) {
+            printf("%d", j);
+            if (j > i) {
+                printf(" ");
+            }
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/057a0a56-759a-47f3-988a-4a18e267debe" />
+
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
